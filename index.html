@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapur Mami | Menu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-warning shadow">
+        <div class="container">
+            <a class="navbar-brand text-dark fw-bold" href="home.html">Dapur Mami</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold" href="home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold" href="index.html">Kategori</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <h1 class="text-center my-4">Food Categories</h1>
+
+    <div class="container">
+        <div class="row" id="categories-container"></div>
+    </div>
+
+     <footer class="mt-5">
+    <div class="card text-bg-warning border-0 rounded-0">
+        <div class="card-body">
+            <div class="container">
+                <div class="row align-items-center">
+
+                    <!-- Kiri -->
+                    <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                        <h6 class="fw-bold mb-1">Dapur Mami</h6>
+                        <small>
+                            Website kumpulan resep makanan dari berbagai negara
+                        </small>
+                    </div>
+
+                    <!-- Kanan -->
+                    <div class="col-md-6 text-center text-md-end">
+                        <figure class="mb-0">
+                            <figcaption class="blockquote-footer text-dark mb-0">
+                                © 2026 <strong>@jun & gelan</strong>
+                            </figcaption>
+                        </figure>
+                        <small class="d-block">
+                            Dibuat dengan menggunakan Bootstrap 5
+                        </small>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script>
+        const categoriesContainer = document.getElementById("categories-container");
+
+        axios.get("https://www.themealdb.com/api/json/v1/1/categories.php").then((response) => {
+            response.data.categories.forEach((category) => {
+                let htmlItem = `
+                    <div class="col-md-4">
+                        <div class="card mb-4">
+                            <img src="${category.strCategoryThumb}" class="card-img-top" alt="${category.strCategory}" />
+                            <div class="card-body">
+                                <h5 class="card-title">${category.strCategory}</h5>
+                                <a href="recipe-list.html?category=${category.strCategory}" class="btn btn-warning">Show rescipes</a>
+                            </div>
+                        </div>
+                    </div> 
+                `;
+                categoriesContainer.innerHTML += htmlItem;
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

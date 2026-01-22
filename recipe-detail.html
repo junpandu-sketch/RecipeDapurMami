@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapur Mami | Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+
+    }
+
+    #recipe-title {
+        font-weight: 700;
+        color: #2c3e50;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    #food-category {
+        font-size: 1.1rem;
+        color: #6c757d;
+    }
+
+    #recipe-img {
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+        object-fit: cover;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    #recipe-img:hover {
+        transform: scale(1.02);
+    }
+
+    .container .row {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        margin-bottom: 25px !important;
+    }
+
+    h3 {
+        border-bottom: 2px solid #ffc107;
+        display: inline-block;
+        padding-bottom: 5px;
+        margin-bottom: 20px;
+        color: #2c3e50;
+    }
+
+    #ingredients-list div {
+        padding: 8px 0;
+        border-bottom: 1px dotted #dee2e6;
+        text-align: left;
+    }
+
+    #instructions {
+        text-align: justify;
+        line-height: 1.8;
+        white-space: pre-line;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+        padding: 10px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: background 0.3s;
+    }
+
+    .btn-secondary:hover {
+        background-color: #495057;
+    }
+</style>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-warning fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand text-dark fw-bold" href="home.html">Dapur Mami</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold" href="home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold" href="index.html">Kategori</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <h1 class="text-center mt-5 mb-3 pt-4" id="recipe-title"></h1>
+    <div class="mb-3 text-center" id="food-category"></div>
+
+    <div class="text-center mb-3">
+        <img src="" id="recipe-img" />
+    </div>
+
+    <div class="text-center mb-3">
+        <a href="" class="btn btn-secondary" id="back-link">BACK</a>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center mb-3">
+            <div class="col-md-6 text-center">
+                <h3>Ingredients</h3>
+                <div id="ingredients-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center mb-3">
+            <div class="col-md-6 text-center">
+                <h3>Instructions</h3>
+                <div id="instructions"></div>
+            </div>
+        </div>
+    </div>
+   <footer class="mt-5">
+    <div class="card text-bg-warning border-0 rounded-0">
+        <div class="card-body">
+            <div class="container">
+                <div class="row align-items-center">
+
+                    <!-- Kiri -->
+                    <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                        <h6 class="fw-bold mb-1">Dapur Mami</h6>
+                        <small>
+                            Website kumpulan resep makanan dari berbagai negara
+                        </small>
+                    </div>
+
+                    <!-- Kanan -->
+                    <div class="col-md-6 text-center text-md-end">
+                        <figure class="mb-0">
+                            <figcaption class="blockquote-footer text-dark mb-0">
+                                © 2026 <strong>@jun & gelan</strong>
+                            </figcaption>
+                        </figure>
+                        <small class="d-block">
+                            Dibuat dengan menggunakan Bootstrap 5
+                        </small>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get("id");
+
+        const recipeTitle = document.getElementById("recipe-title");
+        const recipeImg = document.getElementById("recipe-img");
+        const ingredientsList = document.getElementById("ingredients-list");
+        const insttructions = document.getElementById("instructions");
+        const backLink = document.getElementById("back-link");
+        const foodCategory = document.getElementById("food-category");
+
+        axios.get(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`).then((response) => {
+            const meal = response.data.meals[0];
+            recipeTitle.innerText = meal.strMeal;
+            recipeImg.src = meal.strMealThumb;
+
+            for (let i = 1; i <= 20; i++) {
+                const ingredient = meal[`strIngredient${i}`];
+                const measure = meal[`strMeasure${i}`];
+
+                if (ingredient && ingredient.trim() !== "") {
+                    const ingredientItem = document.createElement("div");
+                    ingredientItem.innerText = `${measure} ${ingredient}`;
+                    ingredientsList.appendChild(ingredientItem);
+                }
+            }
+            insttructions.innerText = meal.strInstructions;
+            backLink.href = `recipe-list.html?category=${meal.strCategory}`;
+            foodCategory.innerHTML = `<strong>Category:</strong> ${meal.strCategory}`;
+
+        });
+
+    </script>
+
+</body>
+
+</html>
